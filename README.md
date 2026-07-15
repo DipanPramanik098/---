@@ -126,11 +126,10 @@ testapi/
 ├── backend/
 │   ├── routes/
 │   │   └── proxy.js
-│   ├── utils/
-│   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
 │   └── server.js
+│   
 ├── frontend/
 │   ├── css/
 │   │   └── style.css
@@ -157,14 +156,8 @@ testapi/
    cd backend
    npm install
    ```
-3. **Set up environment:**
-
-   ```bash
-   cp .env.example .env
-   ```
-4. **Start the backend proxy server:**
-
-   ```bash
+3. **Start the backend proxy server:**
+4. ```bash
    npm start
    ```
 5. **Open the frontend:**

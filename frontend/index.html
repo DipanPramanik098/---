@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Testium is a lightweight browser-based API testing platform for developers.">
+    <title>TestApi – Lightweight API Testing Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo" title="Testium">
+                <div class="testium-icon"><i data-lucide="zap" class="icon-sm" style="color: var(--accent); fill: var(--accent);"></i> Testium</div>
+            </div>
+            <div class="header-title">
+                <h1>Testium</h1>
+                <span class="header-subtitle">Modern API testing made simple.</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="free-apis-btn" class="header-btn" title="Explore Free APIs">
+                <i data-lucide="globe" class="icon-sm"></i> <span>Free APIs</span>
+            </button>
+            <button id="help-btn" class="header-btn" title="Quick Start Guide">
+                <i data-lucide="book-open" class="icon-sm"></i> <span>Help</span>
+            </button>
+            <button id="env-vars-btn" class="header-btn" title="Environment Variables">
+                <i data-lucide="settings-2" class="icon-sm"></i> <span>Environment</span>
+            </button>
+            <button id="dark-mode-toggle" class="header-btn dark-mode-btn" title="Toggle Dark Mode">
+                <i data-lucide="moon" id="dark-mode-icon" class="icon-sm"></i>
+                <span id="dark-mode-label">Dark Mode</span>
+            </button>
+            <div class="header-avatar" title="Testium">T</div>
+        </div>
+    </header>
+
+    <div id="app-container">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Collections Section -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-header">
+                    <h3><i data-lucide="folder-tree" class="icon-sm"></i> Collections</h3>
+                    <div class="sidebar-actions">
+                        <button id="create-collection-btn" class="sidebar-btn" title="New Collection"><i data-lucide="plus" class="icon-sm"></i></button>
+                        <button id="export-collections-btn" class="sidebar-btn" title="Export Collections"><i data-lucide="download" class="icon-sm"></i></button>
+                    </div>
+                </div>
+                <div id="collections-list" class="sidebar-list">
+                    <div class="empty-state-card">
+                        <i data-lucide="folder-open" class="empty-state-icon"></i>
+                        <p>No collections yet</p>
+                        <span>Create one to organize your requests.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-header">
+                    <h3><i data-lucide="history" class="icon-sm"></i> History</h3>
+                    <button id="clear-history-btn" class="sidebar-btn danger-text" title="Clear History">Clear</button>
+                </div>
+                <div id="history-list" class="sidebar-list">
+                    <div class="empty-state-card">
+                        <i data-lucide="clock" class="empty-state-icon"></i>
+                        <p>No history yet</p>
+                        <span>Send a request to see it here.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get Started Card -->
+            <div class="sidebar-section sidebar-bottom-card">
+                <div class="get-started-card" id="sidebar-get-started" style="border: 1px solid var(--accent); background: rgba(34, 197, 94, 0.05);">
+                    <i data-lucide="rocket" class="get-started-icon" style="color: var(--accent);"></i>
+                    <h4>Quick Start</h4>
+                    <p>New to Testium? Check out the guide to learn everything.</p>
+                    <button class="sidebar-btn" id="sidebar-manual-btn" style="color: var(--text-primary); border-color: var(--accent);">View Guide</button>
+                </div>
+            </div>
+            <div class="sidebar-section sidebar-bottom-card" style="margin-top: 1rem;">
+                <div class="get-started-card" id="sidebar-free-api" style="border: 1px solid var(--accent); background: rgba(34, 197, 94, 0.05);">
+                    <i data-lucide="box" class="get-started-icon" style="color: var(--accent);"></i>
+                    <h4>Free APIs</h4>
+                    <p>Explore free APIs to test and build amazing things.</p>
+                    <button class="sidebar-btn" id="sidebar-free-apis-btn" style="color: var(--text-primary); border-color: var(--accent);">Explore Now</button>
+                </div>
+            </div>
+
+            <div class="sidebar-socials" style="display: flex; gap: 1rem; padding: 1rem; justify-content: flex-start; margin-top: auto; margin-bottom: 1rem;">
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="github" class="icon-sm"></i></a>
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="twitter" class="icon-sm"></i></a>
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="monitor" class="icon-sm"></i></a>
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="settings" class="icon-sm"></i></a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main id="main-workspace">
+            <!-- REQUEST BUILDER -->
+            <section class="request-builder">
+                <div class="request-bar">
+                    <select id="method-select" class="method-select" aria-label="HTTP Method">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="PATCH">PATCH</option>
+                        <option value="DELETE">DELETE</option>
+                        <option value="QUERY">QUERY</option>
+                    </select>
+                    <input type="url" id="url-input" class="url-input" placeholder="Enter request URL..." aria-label="Request URL" required>
+                    <button id="send-button" class="btn primary send-btn" aria-label="Send Request">
+                        <i data-lucide="send" class="icon-sm send-icon"></i>
+                        <span>Send</span>
+                    </button>
+                    <button id="save-request-btn" class="btn secondary save-btn" title="Save to Collection" aria-label="Save Request">
+                        <i data-lucide="bookmark" class="icon-sm"></i> <span>Save</span>
+                    </button>
+                </div>
+                <div id="validation-message" class="validation-message hidden"></div>
+
+                <!-- Quick Examples -->
+                <div class="quick-examples" id="quick-examples">
+                    <span class="examples-label">Try:</span>
+                    <button class="example-chip" data-method="GET" data-url="https://dummyjson.com/products">GET /products</button>
+                    <button class="example-chip" data-method="GET" data-url="https://dummyjson.com/users/1">GET /users/1</button>
+                    <button class="example-chip" data-method="POST" data-url="https://dummyjson.com/products/add" data-body='{"title":"Test Product","price":99}'>POST /products/add</button>
+                    <button class="example-chip" data-method="DELETE" data-url="https://dummyjson.com/products/1">DELETE /products/1</button>
+                </div>
+
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="params"><i data-lucide="list" class="icon-sm"></i> Params</button>
+                        <button class="tab-btn" data-tab="auth"><i data-lucide="lock" class="icon-sm"></i> Auth</button>
+                        <button class="tab-btn" data-tab="headers"><i data-lucide="list-todo" class="icon-sm"></i> Headers</button>
+                        <button class="tab-btn" data-tab="body"><i data-lucide="code" class="icon-sm"></i> Body</button>
+                    </div>
+                    <div class="tab-content-container">
+                        
+                        <div id="params" class="tab-content active">
+                            <div class="tab-header">
+                                <h3>Query Parameters</h3>
+                                <button id="add-param-btn" class="btn secondary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add</button>
+                            </div>
+                            <div id="params-list" class="key-value-list"></div>
+                        </div>
+
+                        <div id="auth" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Authentication</h3>
+                                <select id="auth-type" class="method-select" style="width: 200px;" aria-label="Auth Type">
+                                    <option value="none">No Auth</option>
+                                    <option value="bearer">Bearer Token</option>
+                                    <option value="basic">Basic Auth</option>
+                                    <option value="apikey">API Key</option>
+                                </select>
+                            </div>
+                            
+                            <div id="auth-bearer-config" class="auth-config hidden">
+                                <input type="text" id="auth-bearer-token" class="key-value-input full-width" placeholder="Enter token..." aria-label="Bearer Token">
+                            </div>
+                            
+                            <div id="auth-basic-config" class="auth-config hidden">
+                                <div class="auth-row">
+                                    <input type="text" id="auth-basic-username" class="key-value-input" placeholder="Username" aria-label="Username">
+                                    <input type="password" id="auth-basic-password" class="key-value-input" placeholder="Password" aria-label="Password">
+                                </div>
+                            </div>
+                            
+                            <div id="auth-apikey-config" class="auth-config hidden">
+                                <div class="auth-row">
+                                    <input type="text" id="auth-apikey-key" class="key-value-input" placeholder="Header Name (e.g., x-api-key)" aria-label="API Key Name">
+                                    <input type="text" id="auth-apikey-value" class="key-value-input" placeholder="Value" aria-label="API Key Value">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="headers" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Headers</h3>
+                                <button id="add-header-btn" class="btn secondary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add</button>
+                            </div>
+                            <div id="headers-list" class="key-value-list"></div>
+                        </div>
+
+                        <div id="body" class="tab-content">
+                            <div class="body-type-selector">
+                                <label><input type="radio" name="body-type" value="none" checked> None</label>
+                                <label><input type="radio" name="body-type" value="json"> JSON</label>
+                                <label><input type="radio" name="body-type" value="text"> Raw Text</label>
+                                <label><input type="radio" name="body-type" value="form-data"> Form Data</label>
+                                <label><input type="radio" name="body-type" value="urlencoded"> URL Encoded</label>
+                            </div>
+                            
+                            <div id="body-json-config" class="body-config hidden">
+                                <textarea id="body-json-textarea" class="body-textarea" rows="8" placeholder="Enter JSON here..." aria-label="JSON Body"></textarea>
+                            </div>
+                            
+                            <div id="body-text-config" class="body-config hidden">
+                                <textarea id="body-text-textarea" class="body-textarea" rows="8" placeholder="Enter raw text here..." aria-label="Text Body"></textarea>
+                            </div>
+                            
+                            <div id="body-formdata-config" class="body-config hidden">
+                                <div class="tab-header">
+                                    <h3>Form Data</h3>
+                                    <button id="add-formdata-btn" class="btn secondary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add</button>
+                                </div>
+                                <div id="formdata-list" class="key-value-list"></div>
+                            </div>
+                            
+                            <div id="body-urlencoded-config" class="body-config hidden">
+                                <div class="tab-header">
+                                    <h3>URL Encoded</h3>
+                                    <button id="add-urlencoded-btn" class="btn secondary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add</button>
+                                </div>
+                                <div id="urlencoded-list" class="key-value-list"></div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOADING INDICATOR -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <i data-lucide="loader-2" class="spinner"></i>
+            </div>
+
+            <!-- RESPONSE VIEWER -->
+            <section id="response-section" class="response-section hidden">
+                <div class="response-header-bar">
+                    <h2>Response</h2>
+                    <div class="response-meta" id="response-meta">
+                        <span id="res-status" class="badge"></span>
+                        <span id="res-time" class="badge neutral"></span>
+                        <span id="res-size" class="badge neutral"></span>
+                    </div>
+                    <div class="response-actions">
+                        <button id="response-search-toggle" class="icon-btn" title="Search"><i data-lucide="search" class="icon-sm"></i> Search</button>
+                        <button id="copy-response-btn" class="icon-btn" title="Copy Response"><i data-lucide="copy" class="icon-sm"></i> Copy</button>
+                    </div>
+                </div>
+
+                <!-- Response Search Bar (hidden by default) -->
+                <div id="response-search-bar" class="response-search-bar hidden">
+                    <input type="text" id="response-search-input" class="key-value-input" placeholder="Search response body..." aria-label="Search response">
+                    <span id="response-search-count" class="badge neutral" style="display:none;"></span>
+                    <button id="response-search-clear" class="icon-btn" style="display:none;" title="Clear search"><i data-lucide="x" class="icon-sm"></i></button>
+                </div>
+
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="res-tab-btn active" data-tab="res-body">Pretty</button>
+                        <button class="res-tab-btn" data-tab="res-headers">Headers</button>
+                    </div>
+                    <div class="tab-content-container response-tab-body">
+                        <div id="res-body" class="res-tab-content active">
+                            <pre id="res-body-content" class="response-body-text"></pre>
+                        </div>
+                        <div id="res-headers" class="res-tab-content">
+                            <div id="res-headers-content" class="headers-display-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Variables Panel -->
+                <div id="response-vars-panel" class="response-vars-panel hidden">
+                    <div class="response-vars-header" id="response-vars-toggle">
+                        <h3><i data-lucide="link" class="icon-sm"></i> Response Variables</h3>
+                        <i data-lucide="chevron-down" class="toggle-arrow icon-sm"></i>
+                    </div>
+                    <div id="response-vars-content" class="response-vars-content">
+                        <p class="modal-hint">Use <code>{{response.path}}</code> in your next request to chain values.</p>
+                        <div id="response-vars-list" class="response-vars-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NO RESPONSE PLACEHOLDER / WELCOME CARD -->
+            <section id="no-response-section" class="no-response-section">
+                <div class="empty-state-split" id="welcome-card">
+                    <!-- Left Side: Astronaut -->
+                    <div class="empty-state-image-container">
+                        <h3><i data-lucide="zap" class="icon-sm" style="color: var(--accent); fill: var(--accent);"></i> No response yet</h3>
+                        <p>Enter a URL and click <strong style="color: var(--accent);">Send</strong><br>to see the response here.</p>
+                    </div>
+                    
+                    <!-- Right Side: Free APIs Card -->
+                    <div class="welcome-card">
+                        <div class="welcome-header">
+                            <h4><i data-lucide="rocket" class="icon-sm" style="color: var(--accent);"></i> Need something to test?</h4>
+                        </div>
+                        <p>Try one of our free APIs.</p>
+                        
+                        <div class="welcome-card-icons">
+                            <div class="welcome-icon-box"><i data-lucide="box" class="icon-md" style="color: var(--accent);"></i></div>
+                            <div class="welcome-icon-box"><i data-lucide="file-json" class="icon-md" style="color: var(--warning);"></i></div>
+                            <div class="welcome-icon-box"><i data-lucide="cloud" class="icon-md" style="color: var(--info);"></i></div>
+                            <div class="welcome-icon-box"><i data-lucide="activity" class="icon-md" style="color: var(--error);"></i></div>
+                        </div>
+                        
+                        <div class="welcome-actions">
+                            <button id="welcome-apis-btn" class="btn outline-accent">Explore Free APIs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WEBSOCKET TESTING SECTION (Simplified for UI/UX) -->
+            <section id="ws-section" class="ws-section">
+                <h2><i data-lucide="wifi" class="icon-sm"></i> WebSocket Testing</h2>
+                <div class="ws-controls">
+                    <input type="text" id="ws-url-input" class="url-input" placeholder="wss://echo.websocket.events" aria-label="WebSocket URL">
+                    <button id="ws-connect-btn" class="btn primary btn-sm">Connect</button>
+                    <button id="ws-disconnect-btn" class="btn danger btn-sm" disabled>Disconnect</button>
+                    <span id="ws-status" class="ws-status disconnected">● Disconnected</span>
+                </div>
+                <div class="ws-message-controls">
+                    <input type="text" id="ws-message-input" class="url-input" placeholder="Type a message..." disabled aria-label="WebSocket message">
+                    <button id="ws-send-btn" class="btn primary btn-sm" disabled>Send</button>
+                </div>
+                <div id="ws-messages" class="ws-messages">
+                    <div class="empty-state-card compact">
+                        <p>Connect to a WebSocket server to start messaging.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    <!-- MANUAL / HELP PANEL MODAL -->
+    <div id="manual-panel" class="modal-overlay hidden">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2><i data-lucide="book-open" class="icon-sm"></i> Quick Start Guide</h2>
+                <button id="manual-close-btn" class="icon-btn" title="Close Guide"><i data-lucide="x" class="icon-sm"></i></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="guide-section">
+                    <h4>What is Testium?</h4>
+                    <p>Testium is a lightweight tool to test APIs. You can send requests, view responses, and organize your work without any complex setup.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Sending your first request</h4>
+                    <p>1. Select a method (e.g., GET).<br>2. Enter a URL (e.g., https://dummyjson.com/products).<br>3. Click <strong>Send</strong>.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Using Headers</h4>
+                    <p>Switch to the <strong>Headers</strong> tab to add custom headers (like <code>Content-Type: application/json</code>) if the API requires them.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Request Body</h4>
+                    <p>Use the <strong>Body</strong> tab for POST or PUT requests. Select JSON and type your data to send information to the server.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Authentication</h4>
+                    <p>If an API needs a token, go to the <strong>Auth</strong> tab. Choose Bearer Token or API Key and enter your credentials.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Collections</h4>
+                    <p>Click the <strong>Save</strong> button to store requests in Collections. Use folders to keep them organized in the sidebar.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Environment Variables</h4>
+                    <p>Click <strong>Environment</strong> in the header to save values (like a base URL). Use them by typing <code>{{VARIABLE_NAME}}</code> in your request.</p>
+                </div>
+                <div class="guide-section">
+                    <h4>Viewing Responses</h4>
+                    <p>After sending, the response will appear below. You can see the status code, time, size, headers, and formatted JSON body.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ENVIRONMENT VARIABLES MODAL -->
+    <div id="env-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i data-lucide="settings-2" class="icon-sm"></i> Environment Variables</h2>
+                <button id="env-modal-close" class="icon-btn" title="Close"><i data-lucide="x" class="icon-sm"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-hint">Use <code>{{VARIABLE_NAME}}</code> in URL, headers, or body to substitute values.</p>
+                <div id="env-vars-list" class="env-vars-list"></div>
+                <button id="add-env-var-btn" class="btn secondary btn-sm"><i data-lucide="plus" class="icon-sm"></i> Add Variable</button>
+            </div>
+            <div class="modal-footer">
+                <button id="save-env-vars-btn" class="btn primary">Save Variables</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAVE TO COLLECTION MODAL -->
+    <div id="save-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2><i data-lucide="bookmark" class="icon-sm"></i> Save Request</h2>
+                <button id="save-modal-close" class="icon-btn" title="Close"><i data-lucide="x" class="icon-sm"></i></button>
+            </div>
+            <div class="modal-body">
+                <label for="save-request-name">Request Name</label>
+                <input type="text" id="save-request-name" class="key-value-input full-width" placeholder="e.g., Get All Users">
+                <label for="save-collection-select" style="margin-top: 1rem; display: block;">Collection</label>
+                <select id="save-collection-select" class="method-select full-width" aria-label="Collection"></select>
+                <label for="save-folder-select" style="margin-top: 1rem; display: block;">Folder (optional)</label>
+                <select id="save-folder-select" class="method-select full-width" aria-label="Folder">
+                    <option value="">(Root of collection)</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-save-btn" class="btn primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FREE APIS HUB MODAL -->
+    <div id="free-api-modal" class="modal-overlay hidden">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2><i data-lucide="globe" class="icon-sm"></i> Free APIs Hub</h2>
+                <button id="free-api-close" class="icon-btn" title="Close"><i data-lucide="x" class="icon-sm"></i></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Practice API testing with these free public APIs. Click "Use Example" to try them out.</p>
+                
+                <div class="api-cards-grid">
+                    <!-- FreeAPI -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <h3>FreeAPI</h3>
+                            <a href="https://freeapi.app/" target="_blank" class="btn secondary btn-sm">Visit FreeAPI <i data-lucide="external-link" class="icon-sm" style="margin-left: 4px;"></i></a>
+                        </div>
+                        <p class="api-card-desc">A free open-source platform with many APIs that beginners can use for learning, frontend practice, backend development, and testing applications. Includes APIs for Random Jokes, Quotes, Users, Products, Weather, Movies, Todos, and Auth.</p>
+                        <div class="api-card-endpoint">
+                            <span class="method-badge get">GET</span>
+                            <code>https://api.freeapi.app/api/v1/public/randomjokes</code>
+                        </div>
+                        <button class="btn primary btn-sm use-api-btn" data-method="GET" data-url="https://api.freeapi.app/api/v1/public/randomjokes">Use Example</button>
+                    </div>
+
+                    <!-- DummyJSON -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <h3>DummyJSON</h3>
+                        </div>
+                        <p class="api-card-desc">Get mock data for products, recipes, users, and more. Great for frontend testing.</p>
+                        <div class="api-card-endpoint">
+                            <span class="method-badge get">GET</span>
+                            <code>https://dummyjson.com/products</code>
+                        </div>
+                        <button class="btn primary btn-sm use-api-btn" data-method="GET" data-url="https://dummyjson.com/products">Use Example</button>
+                    </div>
+
+                    <!-- JSONPlaceholder -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <h3>JSONPlaceholder</h3>
+                        </div>
+                        <p class="api-card-desc">Free fake API for testing and prototyping. Provides mock posts, comments, and albums.</p>
+                        <div class="api-card-endpoint">
+                            <span class="method-badge get">GET</span>
+                            <code>https://jsonplaceholder.typicode.com/posts</code>
+                        </div>
+                        <button class="btn primary btn-sm use-api-btn" data-method="GET" data-url="https://jsonplaceholder.typicode.com/posts">Use Example</button>
+                    </div>
+
+                    <!-- ReqRes -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <h3>ReqRes</h3>
+                        </div>
+                        <p class="api-card-desc">A hosted REST-API ready to respond to your AJAX requests. Good for testing auth and users.</p>
+                        <div class="api-card-endpoint">
+                            <span class="method-badge post">POST</span>
+                            <code>https://reqres.in/api/users</code>
+                        </div>
+                        <button class="btn primary btn-sm use-api-btn" data-method="POST" data-url="https://reqres.in/api/users" data-body='{"name": "morpheus", "job": "leader"}'>Use Example</button>
+                    </div>
+
+                    <!-- PokéAPI -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <h3>PokéAPI</h3>
+                        </div>
+                        <p class="api-card-desc">All the Pokémon data you'll ever need in one place.</p>
+                        <div class="api-card-endpoint">
+                            <span class="method-badge get">GET</span>
+                            <code>https://pokeapi.co/api/v2/pokemon/pikachu</code>
+                        </div>
+                        <button class="btn primary btn-sm use-api-btn" data-method="GET" data-url="https://pokeapi.co/api/v2/pokemon/pikachu">Use Example</button>
+                    </div>
+                </div>
+
+                <div class="beginner-tips">
+                    <h4>💡 Beginner Tips</h4>
+                    <ul>
+                        <li>Start with a simple GET request.</li>
+                        <li>Check the response status code after every request.</li>
+                        <li>Use Collections to save requests.</li>
+                        <li>Use Environment Variables instead of writing the same URL multiple times.</li>
+                        <li>Try public APIs before testing your own backend.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="app-footer">
+        <span>v1.0.0</span>
+        <span>Made with <i data-lucide="heart" class="icon-sm" style="color:var(--error); fill:var(--error);"></i></span>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
